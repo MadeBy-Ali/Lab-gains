@@ -1,0 +1,17 @@
+{
+  "name": "lab-gains",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Gains: a bulking calculator and daily tracker with a consistency leaderboard. Part of the limvoid Lab.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @gains/web",
+    "build": "npm run build -w @gains/web",
+    "test": "npm test -w @gains/core",
+    "typecheck": "npm run typecheck -w @gains/core && npm run typecheck -w @gains/web"
+  }
+}
