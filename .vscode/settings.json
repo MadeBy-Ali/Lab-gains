@@ -1,0 +1,7 @@
+{
+  // The Rust project lives in apps/api, not at the repo root: tell rust-analyzer where to find it.
+  "rust-analyzer.linkedProjects": ["apps/api/Cargo.toml"],
+  // Run clippy (Rust's linter) on save, so you see style and correctness hints while you learn.
+  "rust-analyzer.check.command": "clippy",
+  "[rust]": { "editor.formatOnSave": true, "editor.defaultFormatter": "rust-lang.rust-analyzer" }
+}

@@ -6,19 +6,28 @@ Part of the [limvoid](https://limvoid.com) Lab. Planned home: `gains.limvoid.com
 ## Layout
 
 ```
-packages/core   pure, tested logic shared by the app and the API (bulking formulas; later, streaks)
+packages/core   pure, tested TypeScript logic for the website (bulking formulas)
 apps/web        the website (React + Vite + TypeScript)
-apps/api        the backend (planned: Node + Fastify + Postgres)
+apps/api        the backend (Rust: axum + tokio + sqlx + Postgres)
 ```
 
 ## Run it
 
 ```bash
 npm install
-npm run dev        # http://localhost:4180
+npm run dev        # website on http://localhost:4180
 npm test           # formula tests
 npm run typecheck
 npm run build      # production files in apps/web/dist
+```
+
+The API needs the local database (Docker Desktop running):
+
+```bash
+docker compose up -d db                       # Postgres on 127.0.0.1:54329
+cd apps/api && cargo test                     # every test gets its own fresh database
+cargo test --test step1_password              # just one spec file
+cargo run                                     # API on http://localhost:4181 (try /healthz)
 ```
 
 ## How the numbers work

@@ -1,0 +1,5 @@
+# Environment for `cargo run` and `cargo test` on this machine.
+# The local dev database from docker-compose.yml (dev-only credentials, only reachable from this Mac).
+# `#[sqlx::test]` connects here and creates a fresh, throwaway database for every single test.
+[env]
+DATABASE_URL = "postgres://gains:gains@127.0.0.1:54329/gains"
