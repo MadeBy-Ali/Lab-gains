@@ -1,5 +1,6 @@
 //! The Gains API as a library, so the binary (main.rs) and the tests build the exact same app.
 
+pub mod account;
 pub mod auth;
 pub mod checkins;
 pub mod config;
@@ -8,6 +9,7 @@ pub mod error;
 pub mod health;
 pub mod profile;
 pub mod state;
+pub mod stats;
 
 use axum::Router;
 use tower_http::trace::TraceLayer;
@@ -22,7 +24,9 @@ pub fn app(state: AppState) -> Router {
         .merge(health::router())
         .nest("/api/auth", auth::routes::router())
         .nest("/api/profile", profile::router())
-        .nest("/api/checkins", checkins::router());
+        .nest("/api/checkins", checkins::router())
+        .nest("/api/account", account::router())
+        .nest("/api/stats", stats::router());
 
     // Swagger UI at /docs, the raw OpenAPI JSON at /api-docs/openapi.json (off by default in production)
     if state.config.api_docs {

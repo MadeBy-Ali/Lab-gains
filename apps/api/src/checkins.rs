@@ -63,7 +63,7 @@ pub(crate) struct ListQuery {
     to: Option<String>,
 }
 
-fn user_today(timezone: &str) -> NaiveDate {
+pub(crate) fn user_today(timezone: &str) -> NaiveDate {
     let tz: chrono_tz::Tz = timezone.parse().unwrap_or(chrono_tz::Asia::Jakarta);
     Utc::now().with_timezone(&tz).date_naive()
 }

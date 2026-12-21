@@ -61,7 +61,7 @@ pub(crate) struct LoginBody{
     password: String
 }
 
-fn looks_like_email(e: &str) -> bool {
+pub(crate) fn looks_like_email(e: &str) -> bool {
     let mut parts = e.split('@');
     match (parts.next(), parts.next(), parts.next()){
         (Some(local), Some(domain), None) => {

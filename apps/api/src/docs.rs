@@ -31,12 +31,15 @@ use crate::auth::sessions::SESSION_COOKIE;
         crate::checkins::list_checkins,
         crate::checkins::put_checkin,
         crate::checkins::delete_checkin,
+        crate::account::get_account,
+        crate::account::update_account,
     ),
     tags(
         (name = "auth", description = "Accounts and sign-in"),
         (name = "health", description = "Probes for Docker and Kubernetes"),
         (name = "profile", description = "Your saved calculator inputs"),
         (name = "checkins", description = "Your daily log"),
+        (name = "account", description = "Your settings"),
     ),
     modifiers(&SessionCookie),
 )]
