@@ -12,6 +12,8 @@ pub struct Config {
     /// Send the session cookie only over HTTPS. Must be true in production.
     pub cookie_secure: bool,
     pub session_days: i64,
+    /// Serve Swagger UI at /docs and the OpenAPI JSON at /api-docs/openapi.json.
+    pub api_docs: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -36,6 +38,7 @@ impl Config {
             database_url: env::var("DATABASE_URL").map_err(|_| "DATABASE_URL is required".to_string())?,
             cookie_secure: parse_or("COOKIE_SECURE", false)?,
             session_days: parse_or("SESSION_DAYS", 30)?,
+            api_docs: parse_or("API_DOCS", app_env != AppEnv::Production)?,
         };
         if config.app_env == AppEnv::Production && !config.cookie_secure {
             return Err("COOKIE_SECURE must be true in production".into());
@@ -55,6 +58,7 @@ impl Config {
             database_url: String::new(),
             cookie_secure: false,
             session_days: 30,
+            api_docs: true,
         }
     }
 }

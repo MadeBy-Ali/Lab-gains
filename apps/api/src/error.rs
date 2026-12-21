@@ -14,10 +14,27 @@ use axum::{
 use serde::{Serialize, de::DeserializeOwned};
 use serde_json::json;
 
-#[derive(Debug, Clone, Serialize, PartialEq)]
+#[derive(Debug, Clone, Serialize, PartialEq, utoipa::ToSchema)]
 pub struct Issue {
     pub path: String,
     pub message: String,
+}
+
+/// (Docs only.) The error shape: `{ "error": "code", "message": "..." }`.
+#[derive(Serialize, utoipa::ToSchema)]
+pub struct ErrorBody {
+    #[schema(example = "unauthorized")]
+    pub error: String,
+    #[schema(example = "Sign in first")]
+    pub message: String,
+}
+
+/// (Docs only.) The validation error shape: `{ "error": "invalid_input", "issues": [...] }`.
+#[derive(Serialize, utoipa::ToSchema)]
+pub struct InvalidBody {
+    #[schema(example = "invalid_input")]
+    pub error: String,
+    pub issues: Vec<Issue>,
 }
 
 #[derive(Debug, thiserror::Error)]

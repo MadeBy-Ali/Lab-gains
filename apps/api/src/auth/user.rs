@@ -15,13 +15,22 @@ pub struct SessionUser {
 }
 
 /// The user as the API sends it: { "id", "username", "displayName", "email" }.
-#[derive(Debug, Clone, PartialEq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, utoipa::ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct PublicUser {
     pub id: Uuid,
+    #[schema(example = "ali_01")]
     pub username: String,
+    #[schema(example = "Ali")]
     pub display_name: String,
+    #[schema(example = "ali@example.com")]
     pub email: Option<String>,
+}
+
+/// `{ "user": { ... } }`, what register, login and me answer with.
+#[derive(Debug, Serialize, utoipa::ToSchema)]
+pub struct UserResponse {
+    pub user: PublicUser,
 }
 
 impl From<&SessionUser> for PublicUser {

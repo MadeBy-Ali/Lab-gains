@@ -11,11 +11,18 @@ pub fn router() -> Router<AppState> {
     Router::new().route("/healthz", get(healthz)).route("/readyz", get(readyz))
 }
 
-async fn healthz() -> Json<Value> {
+/// Liveness probe
+#[utoipa::path(get, path = "/healthz", tag = "health", responses((status = 200, description = "The process is up")))]
+pub(crate) async fn healthz() -> Json<Value> {
     Json(json!({ "ok": true }))
 }
 
-async fn readyz(State(state): State<AppState>) -> (StatusCode, Json<Value>) {
+/// Readiness probe
+#[utoipa::path(get, path = "/readyz", tag = "health", responses(
+    (status = 200, description = "Ready: the database answers"),
+    (status = 503, description = "Not ready: the database is unreachable"),
+))]
+pub(crate) async fn readyz(State(state): State<AppState>) -> (StatusCode, Json<Value>) {
     match sqlx::query("select 1").execute(&state.db).await {
         Ok(_) => (StatusCode::OK, Json(json!({ "ok": true }))),
         Err(_) => (StatusCode::SERVICE_UNAVAILABLE, Json(json!({ "ok": false }))),
