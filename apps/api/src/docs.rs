@@ -41,6 +41,7 @@ use crate::auth::sessions::SESSION_COOKIE;
         (name = "profile", description = "Your saved calculator inputs"),
         (name = "checkins", description = "Your daily log"),
         (name = "account", description = "Your settings"),
+        (name = "stats", description = "Streaks and consistency"),
     ),
     modifiers(&SessionCookie),
 )]
