@@ -70,3 +70,21 @@ pub async fn register_user(app: &Router) -> (String, String) {
     let token = res.session_token().expect("register should set a session cookie");
     (token, res.json()["user"]["id"].as_str().unwrap().to_owned())
 }
+
+/// Register a specific username in a specific timezone; returns (session token, user id).
+pub async fn register_as(app: &Router, username: &str, timezone: &str) -> (String, String) {
+    let res = post(
+        app,
+        "/api/auth/register",
+        json!({ "username": username, "password": "correct horse battery", "timezone": timezone }),
+    )
+    .await;
+    assert_eq!(res.status, StatusCode::CREATED, "register_as failed: {}", res.body);
+    let token = res.session_token().expect("register should set a session cookie");
+    (token, res.json()["user"]["id"].as_str().unwrap().to_owned())
+}
+
+/// GET the OpenAPI JSON (to check an endpoint is documented).
+pub async fn openapi(app: &Router) -> Value {
+    send(app, Method::GET, "/api-docs/openapi.json", None, None).await.json()
+}
