@@ -33,6 +33,7 @@ use crate::auth::sessions::SESSION_COOKIE;
         crate::checkins::delete_checkin,
         crate::account::get_account,
         crate::account::update_account,
+        crate::stats::get_stats,
     ),
     tags(
         (name = "auth", description = "Accounts and sign-in"),
