@@ -34,6 +34,7 @@ use crate::auth::sessions::SESSION_COOKIE;
         crate::account::get_account,
         crate::account::update_account,
         crate::stats::get_stats,
+        crate::leaderboard::get_leaderboard
     ),
     tags(
         (name = "auth", description = "Accounts and sign-in"),
@@ -42,6 +43,7 @@ use crate::auth::sessions::SESSION_COOKIE;
         (name = "checkins", description = "Your daily log"),
         (name = "account", description = "Your settings"),
         (name = "stats", description = "Streaks and consistency"),
+        (name = "leaderboard", description = "Public streak rankings")
     ),
     modifiers(&SessionCookie),
 )]

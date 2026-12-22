@@ -7,6 +7,7 @@ pub mod config;
 pub mod docs;
 pub mod error;
 pub mod health;
+pub mod leaderboard;
 pub mod profile;
 pub mod state;
 pub mod stats;
@@ -26,7 +27,8 @@ pub fn app(state: AppState) -> Router {
         .nest("/api/profile", profile::router())
         .nest("/api/checkins", checkins::router())
         .nest("/api/account", account::router())
-        .nest("/api/stats", stats::router());
+        .nest("/api/stats", stats::router())
+        .nest("/api/leaderboard", leaderboard::router());
 
     // Swagger UI at /docs, the raw OpenAPI JSON at /api-docs/openapi.json (off by default in production)
     if state.config.api_docs {
